@@ -134,21 +134,6 @@ const Warning = ({
         <circle style={defaultStyle.circle} cx="25" cy="25" r="25" />
         <line style={defaultStyle.line} x1="25" y1="10" x2="25" y2="28" />
         <line style={defaultStyle.line} x1="25" y1="37" x2="25" y2="39" />
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
-        <g></g>
       </svg>
       <p style={titleStyle} className={classNames.title}>
         {title}:

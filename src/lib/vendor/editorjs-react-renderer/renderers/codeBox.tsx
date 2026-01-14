@@ -12,6 +12,7 @@
  * @version 1.1.2 - 2022.11.26 - Redefine types
  */
 
+"use client";
 //#region imports
 import React, { createRef, useEffect, JSX } from "react";
 import type { CSSProperties } from "react";

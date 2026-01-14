@@ -1,10 +1,10 @@
-"use client";
+// import dynamic from "next/dynamic";
 
-import dynamic from "next/dynamic";
+// const Output = dynamic(() => import("@/lib/vendor/editorjs-react-renderer"), {
+//   ssr: false,
+// });
 
-const Output = dynamic(() => import("@/lib/vendor/editorjs-react-renderer"), {
-  ssr: false,
-});
+import Output from "@/lib/vendor/editorjs-react-renderer";
 
 interface EditorOutputProps {
   content: object;

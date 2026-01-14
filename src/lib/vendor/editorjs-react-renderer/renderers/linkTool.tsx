@@ -11,6 +11,7 @@
  *
  */
 
+// "use client";
 //#region imports
 import React, { JSX } from "react";
 import parse from "html-react-parser";
@@ -138,16 +139,11 @@ const LinkToolOutput = ({
     ? style.image
     : { ...defaultStyle.image, ...style.image };
 
-  const handleClick = () => {
-    const win = window.open(data.link, "_blank");
-    win?.focus();
-  };
-
   return (
-    <div
-      style={containerStyle}
+    <a
+      href={data.link}
+      style={{ ...containerStyle, textDecoration: "none", color: "inherit" }}
       className={classNames.container}
-      onClick={handleClick}
     >
       <div style={textHolderStyle} className={classNames.textHolder}>
         {data.meta?.title && (
@@ -175,7 +171,7 @@ const LinkToolOutput = ({
           className={classNames.image}
         />
       )}
-    </div>
+    </a>
   );
 };
 

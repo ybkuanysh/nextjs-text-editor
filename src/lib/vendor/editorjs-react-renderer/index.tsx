@@ -26,15 +26,15 @@ import ParagraphOutput from "./renderers/paragraph";
 import ImageOutput from "./renderers/image";
 import VideoOutput from "./renderers/video";
 import EmbedOutput from "./renderers/embed";
+import TableOutput from "./renderers/table";
 import ListOutput from "./renderers/list";
 import QuoteOutput from "./renderers/quote";
 import ChecklistOutput from "./renderers/checklist";
 import WarningOutput from "./renderers/warning";
-import TableOutput from "./renderers/table";
 import DelimiterOutput from "./renderers/delimiter";
-import CodeBoxOutput from "./renderers/codeBox";
 import LinkToolOutput from "./renderers/linkTool";
 import PersonalityOutput from "./renderers/personality";
+import CodeBoxOutput from "./renderers/codeBox";
 //#endregion
 
 const Output = ({
@@ -79,8 +79,6 @@ const Output = ({
 
 const getDefaultRenderer = (key: string) => {
   switch (key) {
-    case "codebox":
-      return CodeBoxOutput;
     case "header":
       return HeaderOutput;
     case "paragraph":
@@ -95,18 +93,20 @@ const getDefaultRenderer = (key: string) => {
       return TableOutput;
     case "list":
       return ListOutput;
-    case "checklist":
-      return ChecklistOutput;
     case "quote":
       return QuoteOutput;
+    case "checklist":
+      return ChecklistOutput;
     case "warning":
       return WarningOutput;
+    case "delimiter":
+      return DelimiterOutput;
     case "linktool":
       return LinkToolOutput;
     case "personality":
       return PersonalityOutput;
-    case "delimiter":
-      return DelimiterOutput;
+    case "codebox":
+      return CodeBoxOutput;
     default:
       return null;
   }
@@ -119,7 +119,6 @@ export {
   VideoOutput,
   EmbedOutput,
   TableOutput,
-  CodeBoxOutput,
   ListOutput,
   QuoteOutput,
   ChecklistOutput,
@@ -127,5 +126,6 @@ export {
   DelimiterOutput,
   LinkToolOutput,
   PersonalityOutput,
+  CodeBoxOutput,
   Output as default,
 };

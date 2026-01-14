@@ -90,25 +90,25 @@ const VideoOutput = ({
   classNames = {},
   config = { disableDefaultStyle: false },
 }: VideoOutputProps): JSX.Element => {
-  console.log(`dat: ${data}`);
+  console.log(`dat: `, data);
   if (!data?.url && !data?.file?.url) {
     console.log(data);
     return <></>;
   }
 
   const videoStyle: CSSProperties = {
+    width: data.stretched ? "100%" : undefined,
     ...(config.disableDefaultStyle
       ? style.video
       : { ...defaultStyle.videoStyle, ...style.video }),
-    width: data.stretched ? "100%" : undefined,
   };
 
   const figureStyle: CSSProperties = {
+    border: data.withBorder ? undefined : "none",
+    backgroundColor: data.withBackground ? undefined : "transparent",
     ...(config.disableDefaultStyle
       ? style.figure
       : { ...defaultStyle.figureStyle, ...style.figure }),
-    border: data.withBorder ? undefined : "none",
-    backgroundColor: data.withBackground ? undefined : "transparent",
   };
 
   const figcaptionStyle = config.disableDefaultStyle
@@ -120,8 +120,8 @@ const VideoOutput = ({
       <video
         style={videoStyle}
         className={classNames.video}
-        autoPlay={data.autoPlay}
         muted={data.muted}
+        autoPlay={data.muted && data.autoPlay}
         controls={data.controls}
       >
         <source src={data.url || data.file?.url} />

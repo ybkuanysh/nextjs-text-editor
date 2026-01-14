@@ -129,16 +129,11 @@ const PersonalityOutput = ({
     ? style.photo
     : { ...defaultStyle.photo, ...style.photo };
 
-  const handleClick = () => {
-    const win = window.open(data.link, "_blank");
-    win?.focus();
-  };
-
   return (
-    <div
-      style={containerStyle}
+    <a
+      href={data.link}
+      style={{ ...containerStyle, textDecoration: "none", color: "inherit" }}
       className={classNames.container}
-      onClick={handleClick}
     >
       <div style={textHolderStyle} className={classNames.textHolder}>
         {data.name && (
@@ -151,9 +146,9 @@ const PersonalityOutput = ({
             {parse(data.description)}
           </p>
         )}
-        <a href={data.link} style={linkStyle} className={classNames.link}>
+        <p style={linkStyle} className={classNames.link}>
           {data.link}
-        </a>
+        </p>
       </div>
       {data.photo && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -164,7 +159,7 @@ const PersonalityOutput = ({
           className={classNames.photo}
         />
       )}
-    </div>
+    </a>
   );
 };
 
